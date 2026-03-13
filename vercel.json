@@ -1,0 +1,14 @@
+{
+  "builds": [
+    {
+      "src": "scripts/start.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "scripts/start.ts"
+    }
+  ]
+}
