@@ -1,0 +1,606 @@
+Create a complete **AI-Based Emotion Aware Music Recommendation System** similar to Spotify but without premium features.
+
+The system must recommend music based on:
+
+• Emotion extracted from the searched song
+• User listening behavior (full listen, half listen, skip)
+• Emotion continuity
+• Song similarity
+
+The system must use the **iTunes Search API** which requires **NO account and NO API key**.
+
+Example API endpoint:
+
+https://itunes.apple.com/search?term=happy&media=music&limit=20
+
+---
+
+PROJECT GOAL
+
+Build an intelligent music recommendation web application that adapts recommendations based on emotional patterns and listening behavior.
+
+User actions that affect recommendations:
+
+• searching a song
+• listening fully
+• skipping
+• listening partially
+
+---
+
+TECH STACK
+
+Frontend
+
+React.js
+Next.js
+TailwindCSS
+TypeScript
+Axios
+
+Backend
+
+Python
+FastAPI
+
+Machine Learning
+
+Scikit-learn
+NLTK
+TF-IDF Vectorizer
+
+Similarity
+
+Cosine similarity
+
+Database
+
+PostgreSQL
+
+---
+
+SYSTEM MODULES
+
+User Interface Module
+Backend Controller Module
+Emotion Detection Module
+Recommendation Engine
+User Behavior Tracking Module
+Playlist Manager
+History Manager
+Database Manager
+
+---
+
+MAIN USER FEATURES
+
+User must be able to:
+
+Search songs
+Play songs
+Pause songs
+Skip songs
+Like songs
+Create playlists
+Add songs to playlist
+View listening history
+View recommendations
+
+---
+
+MUSIC API
+
+Use iTunes Search API.
+
+Example request:
+
+https://itunes.apple.com/search?term=love&media=music&limit=20
+
+Fields to extract:
+
+trackName
+artistName
+artworkUrl100
+previewUrl
+trackTimeMillis
+
+---
+
+EMOTION DETECTION FROM SONG
+
+When a user searches a song:
+
+Example search:
+
+"Someone Like You"
+
+System must detect emotion of the song.
+
+Emotion categories:
+
+Happy
+Sad
+Angry
+Calm
+Excited
+
+Emotion detection can use:
+
+genre keywords
+song title keywords
+artist style
+
+Example mapping:
+
+Pop → Happy
+Acoustic → Sad
+Rock → Angry
+Classical → Calm
+EDM → Excited
+
+---
+
+RECOMMENDATION RULES
+
+RULE 1
+
+If user searches a song
+
+Steps:
+
+Detect emotion
+Emotion becomes recommendation seed
+
+Example
+
+User searches sad song
+
+Next songs recommended:
+
+sad acoustic songs
+
+---
+
+RULE 2
+
+If user listens whole song
+
+Meaning:
+
+play percentage ≥ 90%
+
+Interpretation:
+
+User liked song
+
+Next recommendation:
+
+same genre
+same emotion
+similar artist
+
+---
+
+RULE 3
+
+If user skips song
+
+Meaning:
+
+play percentage ≤ 20%
+
+Interpretation:
+
+bad recommendation
+
+System must:
+
+avoid similar songs
+change emotion category
+
+Example
+
+user skipped sad song
+
+recommend calm or happy song
+
+---
+
+RULE 4
+
+If user listens half then skips
+
+Meaning:
+
+play percentage between 30% and 60%
+
+Interpretation:
+
+recommendation acceptable but not perfect
+
+System must:
+
+recommend better similarity
+same emotion
+different artist
+
+---
+
+USER BEHAVIOR TRACKING
+
+Track these metrics:
+
+play_time
+song_duration
+play_percentage
+
+Formula
+
+play_percentage = play_time / duration
+
+---
+
+INTERPRETATION
+
+0-20% → skip
+
+30-60% → partial like
+
+90-100% → full like
+
+---
+
+RECOMMENDATION ALGORITHM
+
+Use hybrid recommendation system.
+
+Emotion filtering
+Content similarity
+User behavior feedback
+
+Song similarity features:
+
+genre
+emotion
+artist
+
+Similarity calculation:
+
+TF-IDF + cosine similarity
+
+---
+
+DATABASE STRUCTURE
+
+TABLE Users
+
+id
+username
+email
+password_hash
+created_at
+
+---
+
+TABLE Songs
+
+id
+title
+artist
+genre
+emotion
+itunes_id
+
+---
+
+TABLE History
+
+id
+user_id
+song_id
+play_percentage
+timestamp
+
+---
+
+TABLE Playlists
+
+id
+user_id
+playlist_name
+created_at
+
+---
+
+TABLE PlaylistSongs
+
+playlist_id
+song_id
+
+---
+
+TABLE Recommendations
+
+id
+user_id
+song_id
+emotion
+similarity_score
+
+---
+
+BACKEND API ENDPOINTS
+
+POST /search
+
+Search songs using iTunes API
+
+---
+
+POST /play
+
+Start playback
+
+---
+
+POST /progress
+
+Update play percentage
+
+---
+
+POST /skip
+
+Mark song skipped
+
+---
+
+POST /recommend
+
+Return recommended songs
+
+---
+
+POST /playlist/create
+
+Create playlist
+
+---
+
+POST /playlist/add
+
+Add song to playlist
+
+---
+
+GET /history
+
+Return recently played songs
+
+---
+
+FRONTEND UI DESIGN
+
+UI must look similar to Spotify.
+
+Use dark mode only.
+
+Do not use flashy colors.
+
+Use minimal color palette.
+
+---
+
+COLOR GUIDE
+
+Background
+
+#121212
+
+Sidebar
+
+#000000
+
+Card background
+
+#181818
+
+Primary text
+
+#FFFFFF
+
+Secondary text
+
+#B3B3B3
+
+Accent color
+
+#1DB954
+
+---
+
+LAYOUT
+
+Left sidebar
+
+Main content area
+
+Bottom music player
+
+---
+
+SIDEBAR BUTTONS
+
+Home
+Search
+Library
+Create Playlist
+Liked Songs
+
+---
+
+TOP NAVBAR
+
+Search bar
+User profile icon
+
+---
+
+MAIN PAGE
+
+Recommended songs
+Recently played songs
+Emotion based playlists
+
+---
+
+BOTTOM MUSIC PLAYER
+
+Album artwork
+Song title
+Artist name
+
+Controls:
+
+Play button
+Pause button
+Next button
+Previous button
+Shuffle
+Repeat
+
+Progress bar
+
+Volume slider
+
+---
+
+EVERY BUTTON MUST WORK
+
+Play button → play previewUrl
+
+Pause button → pause audio
+
+Next button → request recommendation
+
+Skip button → mark dislike
+
+Like button → add to liked songs
+
+Add to playlist → update playlist
+
+---
+
+PLAYLIST FEATURES
+
+User must be able to:
+
+create playlist
+add songs
+remove songs
+play playlist
+
+---
+
+HISTORY FEATURES
+
+Display last 20 songs played
+
+---
+
+FRONTEND COMPONENTS
+
+Sidebar
+Navbar
+SearchBar
+SongCard
+RecommendationGrid
+PlaylistView
+HistoryView
+MusicPlayer
+VolumeControl
+ProgressBar
+
+---
+
+UI STYLE RULES
+
+Dark mode only
+
+Minimal colors
+
+No gradients
+
+Soft animations
+
+Rounded cards
+
+Subtle hover effects
+
+---
+
+PROJECT DIRECTORY
+
+emotion-music-system
+
+backend
+
+main.py
+emotion_engine.py
+recommendation_engine.py
+itunes_api.py
+behavior_tracker.py
+database.py
+
+frontend
+
+components
+pages
+styles
+
+dataset
+
+song_features.csv
+
+models
+
+emotion_model.pkl
+
+---
+
+EXPECTED SYSTEM OUTPUT
+
+User searches song
+
+System extracts emotion
+
+Song plays
+
+System tracks listening behavior
+
+Next recommendation adapts based on:
+
+emotion
+similarity
+user behavior
+
+UI must look like Spotify.
+
+---
+
+GENERATE COMPLETE PROJECT
+
+Generate:
+
+Full backend code
+Frontend UI
+Machine learning training script
+Recommendation engine
+Database models
+iTunes API integration
+
+Ensure every button works.
+
+Do not include premium features.
+
+Automatically generate all files and folders.

@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For stunning page transitions, micro-interactions, and list animations."
+  "zustand": "For lightweight global state management of the music player."
+  "uuid": "For generating unique persistent user session IDs."
+  "date-fns": "For formatting playlist creation dates and playing times."
+
+images:
+  - path: "artifacts/moodtunes/public/images/liked-cover.png"
+    description: "Abstract gradient background in deep vibrant purple and blue, moody and atmospheric, modern style"
+    aspect_ratio: "1:1"
+  - path: "artifacts/moodtunes/public/images/default-playlist.png"
+    description: "Abstract geometric pattern in dark charcoal and subtle neon green accents, minimal and premium"
+    aspect_ratio: "1:1"
+
+notes:
+  - "The app relies on the generated hooks in @workspace/api-client-react."
+  - "Session ID is generated via uuid and stored in localStorage to anonymously track user behavior without login."
+  - "Audio playback relies on the iTunes previewUrl (usually 30 seconds)."
