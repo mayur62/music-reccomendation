@@ -1,14 +1,5 @@
 {
-  "builds": [
-    {
-      "src": "scripts/start.ts",
-      "use": "@vercel/node"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "scripts/start.ts"
-    }
-  ]
+  "buildCommand": "pnpm install && pnpm run build",
+  "outputDirectory": "dist",
+  "framework": null
 }
